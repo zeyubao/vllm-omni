@@ -1,0 +1,15 @@
+# Cosmos3 Edge integration: contributor evidence for #11092
+
+Head e6c928147880c5bc2ab6ba7d0ee24f7c266bdcbd. Review target e75e2ee5f9a247767d8a5548949b759493411a12. Comparison merge base 7451c71b5d28dc3b3ef78e327db8eb0c1221c8d7.
+
+## Direct Ascend replay
+
+Only the two devices running the integration are included (physical 2 and 3, each a single-rank Ascend 910B1 process). The other two devices ran a different PR and are excluded. Same F0 checkpoint, FP32, 256x256 input, seed 0, 10 steps, 16 actions, batch one. Use npu/reference-identity.json for the earlier F0 reference and weight manifest, not for the new revision. The candidate revision is recorded in each environment.json. One fixed input; not a distributional or task-quality claim.
+
+For each device and mode: one warmup and six timed samples in rotated order. See npu/timed-{2,3} for per-request data and npu/summary.json for median and maximum values over 12 measurements per mode. From forward entry to first loopback callback or synchronous return, the medians are 550.63 ms (constant synchronous), 558.17 ms (HAS synchronous), 129.64 ms (HAS streaming). Full call medians are 550.63, 558.17 and 577.91 ms respectively. The first action arrived earlier, not the complete result. Device-synchronized sampler timing starts before action latent preparation and ends at diffuse return for synchronous runs or just before publisher.finish for streaming. Remaining acknowledgement wait is separate.
+
+The initial pass (npu/2 and npu/3) also includes separate video-on runs. Both MP4 files are 17 frames at 20 fps and 256x256. The two cards produced identical raw frames for each schedule. All synchronous and streamed HAS actions matched exactly. The external drivers set single-rank metadata, use SDPA and bypass the OpenAI server package initializer. They call the real model and receiver, using a completed-job envelope constructed from the returned action payload. To replay in the Ascend image with one physical card exposed as logical device 0, mount the source archive at /pr1, F0 Diffusers at /model and a writable copy of npu/ at /out. Set PYTHONPATH=/pr1, ASCEND_RT_VISIBLE_DEVICES=0, VLLM_OMNI_TARGET_DEVICE=npu, OMP_NUM_THREADS=3, RUN=2 or 3, REVISION to the head above. Run python /out/validate.py and python /out/timed.py. Checkpoint files are not distributed.
+
+## CPU closed loop and regression tests
+
+See closed/README.md. From closed/ run python3 verify.py to verify the raw job responses, events, and action traces. The simulator bridge is external to the PR. The CPU HTTP test uses the actual video API routes with a single-process F0 engine adapter, not the production CLI deployment. It does not measure NPU closed-loop performance. One task and initial state only. The CPU JUnit reports cover the head, a local merge with the review target, and video endpoint plus receiver regressions. They are not upstream CI. Machine-specific paths, ephemeral tokens and process identifiers are redacted. Run sha256sum -c SHA256SUMS at the archive root.
