@@ -1,0 +1,12 @@
+{
+  "revision": "beae41d166aea1e2a40af61c5273f626c99db126",
+  "integrated": true,
+  "device": "Ascend910B1",
+  "machine": "aarch64",
+  "torch": "2.10.0+cpu",
+  "dtype": "torch.float32",
+  "loaded": 548,
+  "transformer": "Cosmos3EdgeVFMTransformer",
+  "threads": 3,
+  "python": "3.12.13 (main, Nov 13 2026, 09:31:29) [GCC 11.4.0]"
+}
