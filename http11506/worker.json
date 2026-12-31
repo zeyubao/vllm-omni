@@ -1,0 +1,8 @@
+{
+  "revision": "72466b8347b8ac40026d3106214d04724f0178f0",
+  "device": "Ascend910B1",
+  "torch": "2.10.0+cpu",
+  "weights": 548,
+  "model": "Cosmos3EdgeVFMTransformer",
+  "dtype": "torch.float32"
+}

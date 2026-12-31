@@ -1,0 +1,15 @@
+{
+  "model/constant-video.npy": "b1cbf053067815bd420cca4f056388896239f95321a769af78ffda2f2d582aea",
+  "model/has-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "prior-model/has-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "prior-model/constant-video.npy": "b1cbf053067815bd420cca4f056388896239f95321a769af78ffda2f2d582aea",
+  "stack-a/constant-video.npy": "b1cbf053067815bd420cca4f056388896239f95321a769af78ffda2f2d582aea",
+  "stack-a/has-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "stack-a/stream-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "stack-b/stream-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "stack-b/has-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "stack-b/constant-video.npy": "b1cbf053067815bd420cca4f056388896239f95321a769af78ffda2f2d582aea",
+  "prior-stack/constant-video.npy": "b1cbf053067815bd420cca4f056388896239f95321a769af78ffda2f2d582aea",
+  "prior-stack/has-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0",
+  "prior-stack/stream-video.npy": "f66a68b8813136e86d5aa7b10e6a9635700127c388840578d670d933b0083eb0"
+}

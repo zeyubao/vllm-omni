@@ -1,0 +1,34 @@
+{
+  "fields": {
+    "model": "<local-path>",
+    "prompt": "{\"cinematography\": {\"framing\": \"This video contains concatenated views from multiple camera perspectives.\"}, \"actions\": [{\"time\": \"0:00-0:01\", \"description\": \"put the black bowl in the bottom drawer of the cabinet and close it.\", \"idle_frame\": \"0 out of 16.\"}], \"duration\": \"0s\", \"fps\": 20.0, \"resolution\": {\"H\": 256, \"W\": 256}, \"aspect_ratio\": \"1,1\"}",
+    "size": "256x256",
+    "num_frames": "17",
+    "fps": "20",
+    "num_inference_steps": "10",
+    "guidance_scale": "1",
+    "flow_shift": "1",
+    "seed": "0",
+    "extra_params": "{\"policy_profile\": \"libero10_native_nonstream_v1\", \"action_mode\": \"policy\", \"domain_name\": \"libero\", \"raw_action_dim\": 10, \"action_chunk_size\": 16, \"image_size\": 256, \"native_frame_size\": [256, 256, 256, 256], \"action_time_schedule\": \"has_euler\", \"faster_formula\": \"paper_v3\", \"faster_alpha\": 0.6, \"faster_u0\": 0.9, \"return_video\": false}"
+  },
+  "extra_params": {
+    "policy_profile": "libero10_native_nonstream_v1",
+    "action_mode": "policy",
+    "domain_name": "libero",
+    "raw_action_dim": 10,
+    "action_chunk_size": 16,
+    "image_size": 256,
+    "native_frame_size": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "action_time_schedule": "has_euler",
+    "faster_formula": "paper_v3",
+    "faster_alpha": 0.6,
+    "faster_u0": 0.9,
+    "return_video": false
+  },
+  "input_sha256": "8fec74ce25c5885f04d865864f9f8a5c615efc251a3a8cc0b45f3b6f4105652f"
+}
