@@ -57,4 +57,19 @@ for name, sha, folders in [
             if vals:
                 metrics[key] = {"p50":statistics.median(vals),"max":max(vals)}
         summary[name][mode]=metrics
+controls = {}
+baseline = read("default/b29dddaef/r0-default.json")["actions"]
+for rev in ("b29dddaef", "72466b834", "68337e10d"):
+    folder = root / "default" / rev
+    assert read(folder / "environment.json")["revision"].startswith(rev)
+    assert (folder / "raw.sha256").read_bytes() == (root / "default/b29dddaef/raw.sha256").read_bytes()
+    assert (folder / "default.mp4").read_bytes() == (root / "default/b29dddaef/default.mp4").read_bytes()
+    times = []
+    for i in range(6):
+        record = read(folder / f"r{i}-default.json")
+        assert record["actions"] == baseline and len(record["transformer_end_ms"]) == 10
+        assert "policy_profile" not in record["options"] and "action_stream" not in record["options"]
+        times.append(record["wall_ms"])
+    controls[rev] = {"n": len(times), "full_call_p50_ms": statistics.median(times), "full_call_max_ms": max(times)}
+summary["default_with_video"] = controls
 print(json.dumps(summary,indent=2))
